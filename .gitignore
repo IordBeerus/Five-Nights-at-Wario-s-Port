@@ -1,0 +1,6 @@
+# The game itself is WwwWario's: keep it and the converted file out of the repo
+*.exe
+*.zip
+FiveNightsAtWarios*.html
+__pycache__/
+.venv/

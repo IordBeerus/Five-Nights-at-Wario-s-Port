@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Five Nights at Wario's</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:#000;color:#ddd;font:16px/1.4 Arial,Helvetica,sans-serif;overflow:hidden}
+#c{position:fixed;inset:0;margin:auto;width:min(100vw,133.333vh);height:min(75vw,100vh);display:block;touch-action:none;user-select:none}
+#ui{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#000;text-align:center;padding:24px}
+#msg{font-size:22px;color:#fff}
+#go{font:inherit;font-size:20px;padding:12px 36px;background:#e8c21a;color:#111;border:0;border-radius:4px;cursor:pointer}
+#go:hover{background:#ffd935}#go:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#cont{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));font:inherit;padding:12px 18px;background:rgba(40,40,40,.85);color:#fff;border:1px solid #888;border-radius:4px;touch-action:manipulation}
+.track{width:min(320px,80vw);height:6px;background:#333}
+#bar{height:100%;width:0;background:#e8c21a}
+.imp{font-size:15px;color:#ddd;text-decoration:underline;cursor:pointer;padding:6px}.imp:hover{color:#ffd935}.imp:focus-within{outline:2px solid #fff}
+.imp input{position:absolute;opacity:0;width:1px;height:1px}
+#ui p{margin:0;color:#999;font-size:14px;max-width:34em}
+</style>
+</head>
+<body>
+<canvas id="c" width="640" height="480"></canvas>
+<button id="cont" hidden>Continue</button>
+<div id="ui">
+<div id="msg">Five Nights at Wario's</div>
+<button id="go">Play</button>
+<div class="track" hidden><div id="bar"></div></div>
+<p>Contains flashing images and loud jumpscares. 1 = fullscreen, 2 = window, Enter = skip, Esc = quit.</p>
+<label class="imp"><input type="file" id="imp" multiple>Load a save file from the PC version</label>
+<p id="impmsg" role="status">Works with FNAW 1 and FNAW 4 save files. FNAW 4 progress unlocks a secret.</p>
+<p>Game by WwwWario. Unofficial browser conversion.</p>
+</div>
+<script type="application/json" id="gamedata">@@GAME@@</script>
+<script type="application/json" id="assets">@@ASSETS@@</script>
+<script>@@RUNTIME@@</script>
+</body>
+</html>
